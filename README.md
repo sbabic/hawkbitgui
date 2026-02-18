@@ -40,14 +40,16 @@ Create a `.env` file (you can copy from `.env.example`) and set:
 ```dotenv
 NEXTAUTH_SECRET=replace-with-a-long-random-secret
 NEXTAUTH_URL=http://localhost:3000
-NEXT_PUBLIC_HAWKBIT_API_URL=http://localhost:8080
+HAWKBIT_API_URL=http://localhost:8080
 ```
 
 Notes:
 
 - `NEXTAUTH_SECRET` should be a strong random string.
 - `NEXTAUTH_URL` must match the URL where users access HawkbitGUI.
-- `NEXT_PUBLIC_HAWKBIT_API_URL` must point to your Hawkbit server base URL.
+- `HAWKBIT_API_URL` must point to your Hawkbit server base URL. It is read at runtime by the server,
+  so it can be changed without rebuilding. It was called `NEXT_PUBLIC_HAWKBIT_API_URL` in older
+  versions: rename it in existing `.env` files and Docker setups.
 
 ### 3) Development mode
 
@@ -72,4 +74,5 @@ The app runs on port `3000` by default.
 
 ## Configuration
 
-You have to set in `.env` the URL for the Hawkbit Server by setting the `NEXT_PUBLIC_HAWKBIT_API_URL` variable.
+You have to set in `.env` the URL for the Hawkbit Server by setting the `HAWKBIT_API_URL` variable.
+
