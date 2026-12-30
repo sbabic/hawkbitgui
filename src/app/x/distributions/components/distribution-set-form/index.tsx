@@ -72,9 +72,12 @@ export default function DistributionSetForm({ defaultValues, distributionSetType
         </Select>
       </FormControl>
 
-      <FormControl id='locked'>
-        <Checkbox id='locked' description='Locked' {...register('locked')} />
-      </FormControl>
+      {/* A new distribution set has no modules yet: locking makes sense only when editing */}
+      {isEditMode && (
+        <FormControl id='locked'>
+          <Checkbox id='locked' description='Locked' {...register('locked')} />
+        </FormControl>
+      )}
 
       <FormControl id='requiredMigrationStep'>
         <Checkbox id='requiredMigrationStep' description='Required Migration Step' {...register('requiredMigrationStep')} />
